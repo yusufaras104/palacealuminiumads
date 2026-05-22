@@ -1,0 +1,283 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); font-size: 13px; color: var(--color-text-primary); }
+  .wrap { padding: 1.5rem 0; }
+  .section-title { font-size: 15px; font-weight: 500; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .section { margin-bottom: 2rem; }
+  .copy-btn { float: right; font-size: 11px; padding: 3px 10px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-secondary); cursor: pointer; }
+  .copy-btn:hover { background: var(--color-background-tertiary); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { background: var(--color-background-secondary); font-weight: 500; text-align: left; padding: 7px 10px; border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td { padding: 7px 10px; border: 0.5px solid var(--color-border-tertiary); vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: var(--color-background-secondary); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: var(--border-radius-md); font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .b2b { background: #E6F1FB; color: #0C447C; }
+  .b2c { background: #EEEDFE; color: #3C3489; }
+  .both { background: #EAF3DE; color: #27500A; }
+  .tof { background: #FAEEDA; color: #633806; }
+  .mofu { background: #FAECE7; color: #712B13; }
+  .bofu { background: #FCEBEB; color: #791F1F; }
+  .green { background: #EAF3DE; color: #27500A; }
+  .amber { background: #FAEEDA; color: #633806; }
+  .red { background: #FCEBEB; color: #791F1F; }
+  .tab-row { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab { padding: 6px 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); cursor: pointer; font-size: 13px; background: var(--color-background-primary); color: var(--color-text-secondary); }
+  .tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); font-weight: 500; border-color: var(--color-border-primary); }
+  .tbl-section { display: none; }
+  .tbl-section.visible { display: block; }
+</style>
+<div class="wrap">
+  <h2 class="sr-only" style="position:absolute;left:-9999px">Palace Aluminium Meta Medya Planlama Matrisi</h2>
+  <div class="tab-row">
+    <div class="tab active" onclick="showTab(0)">Tablo 1 — Kampanya & İçerik</div>
+    <div class="tab" onclick="showTab(1)">Tablo 2 — Prime-Time Saatler</div>
+    <div class="tab" onclick="showTab(2)">Tablo 3 — Kreatif KPI</div>
+  </div>
+
+  <div class="tbl-section visible" id="t0">
+    <div class="section-title">Kampanya & İçerik Eşleşme Matrisi <button class="copy-btn" onclick="copyTable(0)">Kopyala</button></div>
+    <table id="tbl0">
+      <thead>
+        <tr>
+          <th>Kampanya Türü</th>
+          <th>Hedef Kitle</th>
+          <th>Format</th>
+          <th>Kreatif Konsept & Detay</th>
+          <th>Ad Copy Fokus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge tof">TOF — Soğuk B2C</span></td>
+          <td><span class="badge b2c">B2C</span> Lüks konut sahibi, villa renovasyonu, 30–55 yaş</td>
+          <td>Reels/Video (15–30 sn)</td>
+          <td>Geniş açı sinematik çekim: loft tarzı salonun balkon kapısı yavaşça açılıyor, alüminyum profil detayına zoom. Doğal ışık ve gölge oyunları, ses: hafif ambiyans + darbe sesi kapı kilitlenirken.</td>
+          <td>Prestij & Estetik — "Evinizin mimarisi, doğramadan başlar"</td>
+        </tr>
+        <tr>
+          <td><span class="badge tof">TOF — Soğuk B2B</span></td>
+          <td><span class="badge b2b">B2B</span> Mimar, iç mimar, proje müdürü, müteahhit</td>
+          <td>Tek Görsel + Carousel</td>
+          <td>Teknik çizim estetiğinde 3 kartlık carousel: 1. kart profil kesit teknik detayı (AutoCAD estetiği), 2. kart renk & kaplama seçenekleri (RAL skalası), 3. kart tamamlanmış proje fotoğrafı — villa veya ticari yapı cephesi.</td>
+          <td>Prestij & Proje Desteği — "Mimarlarla konuşan bir alüminyum sistemi"</td>
+        </tr>
+        <tr>
+          <td><span class="badge tof">TOF — Broad Geniş</span></td>
+          <td><span class="badge both">B2C + B2B</span> LAL 1% + Geniş ilgi</td>
+          <td>Reels/Video (9–15 sn)</td>
+          <td>Hızlı montaj: 3 saniye ürün detayı (mil mekanizması close-up, mat siyah anodize yüzey) → 3 saniye tamamlanmış modern villa → 3 saniye Palace Aluminium logosu beyaz zemin üzerinde. Müzik: minimal elektronik.</td>
+          <td>Marka Bilinirliği — Logoya alışma, ürün kalitesi tanıtımı</td>
+        </tr>
+        <tr>
+          <td><span class="badge mofu">MOFU — Ilık B2C</span></td>
+          <td><span class="badge b2c">B2C</span> Son 30 gün site ziyaretçisi, IG etkileşim</td>
+          <td>Carousel (4 kart)</td>
+          <td>1. kart: "Öncesi" — eski ahşap çerçeveli, boyası soyulmuş sürgülü kapı. 2. kart: "Sonrası" — Palace Aluminium antrasit sürme sistem, tertemiz. 3. kart: Montaj ekibi sahadayken fotoğraf (güven unsuru). 4. kart: Müşteri yorumu ve puanı.</td>
+          <td>Sosyal Kanıt & Dönüşüm — "1.200+ evin tercihi"</td>
+        </tr>
+        <tr>
+          <td><span class="badge mofu">MOFU — Ilık B2B</span></td>
+          <td><span class="badge b2b">B2B</span> Profil etkileşimi, video izleyenler (%50+)</td>
+          <td>Tek Görsel (Story + Feed)</td>
+          <td>Tamamlanmış referans proje: 8K render kalitesinde geniş cephe görseli — ticari bina veya lüks rezidans. Alt köşede: "Proje: [Şehir] — 2024 / Sistem: Sürgülü Cephe Serisi" minimal bilgi etiketi. Beyaz zemin, bold minimal tipografi.</td>
+          <td>Güven & Referans — "Büyük ölçekli projelerde tercih edilen sistem"</td>
+        </tr>
+        <tr>
+          <td><span class="badge bofu">BOFU — Retargeting B2C</span></td>
+          <td><span class="badge b2c">B2C</span> Son 7 gün ziyaretçi, AddToCart terk</td>
+          <td>Tek Görsel + Video (6–9 sn)</td>
+          <td>Kısa loop video: ürünün kapanma-açılma mekanizması tek çekimde (sessiz, altyazılı). Üst banda kırmızı acil etiket: "Son 3 Gün — Yaz Sezonu Kapasitesi Doluyor". Alt banda güven unsurları: ödeme logoları, teslimat süresi.</td>
+          <td>FOMO & Aciliyet — "Ölçünüzü bugün gönderin, 24 saatte teklif"</td>
+        </tr>
+        <tr>
+          <td><span class="badge bofu">BOFU — Retargeting B2B</span></td>
+          <td><span class="badge b2b">B2B</span> Form terk, tekliflendirilmemiş lead</td>
+          <td>Tek Görsel (Feed)</td>
+          <td>Sade beyaz arka plan üzerine ürün profil kesiti, üstünde tek cümle başlık: "Projeniz için özel fiyatlandırma hazır." Alt kısımda CTA butonu görseli ve WhatsApp ikonu. Minimal, kurumsal, ciddi ton — gürültüsüz tasarım.</td>
+          <td>Doğrudan Teklif — "Proje bazlı fiyat: 24 saatte ulaşalım"</td>
+        </tr>
+        <tr>
+          <td><span class="badge bofu">BOFU — Lead Kapatma</span></td>
+          <td><span class="badge both">B2C + B2B</span> Form dolduranlar, mesaj atanlar</td>
+          <td>Video (15 sn)</td>
+          <td>Müşteri referans videosu: gerçek montaj sahasından 15 saniyelik çekim. Müşteri yüzü gözükmüyor — sadece eller ve ürün interaksiyonu. Ses: müşteri sesi "3 günde montaj bitti". Son 3 saniye: logo ve WhatsApp numarası.</td>
+          <td>Sosyal Kanıt & Kapanış — "Hızlı montaj, ömürlük çözüm"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-section" id="t1">
+    <div class="section-title">Haftalık Prime-Time Zaman Planlaması <button class="copy-btn" onclick="copyTable(1)">Kopyala</button></div>
+    <table id="tbl1">
+      <thead>
+        <tr>
+          <th>Hedef Kitle</th>
+          <th>En Etkili Saatler</th>
+          <th>En Etkili Günler</th>
+          <th>Seçilme Nedeni</th>
+          <th>Haftalık Frekans (Gün)</th>
+          <th>Önerilen Format</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b2c">B2C</span> Lüks konut sahipleri, renovasyon planlayanlar</td>
+          <td><strong>20:00 – 23:00</strong></td>
+          <td>Salı, Çarşamba, Cuma, Cumartesi</td>
+          <td>İş çıkışı rahatlamış, ev ile ilgili kararları gece Browse yaparken alıyor. Hafta sonu akşamı ise renovasyon planlaması için en yüksek niyet anı.</td>
+          <td>5 gün / hafta</td>
+          <td>Reels, Carousel, Story</td>
+        </tr>
+        <tr>
+          <td><span class="badge b2c">B2C</span> Hafta sonu fırsat arayanlar (indirim/kampanya)</td>
+          <td><strong>10:00 – 13:00</strong></td>
+          <td>Cumartesi, Pazar</td>
+          <td>Hafta sonu sabahı rahat Browse davranışı, satın alma kararları için en uzun oturum süreleri bu saatte oluşuyor. Fiyat teklifi formu doldurma oranı en yüksek.</td>
+          <td>2 gün / hafta (sadece hafta sonu)</td>
+          <td>Tek Görsel, Story (FOMO odaklı)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b2b">B2B</span> Mimarlar ve iç mimarlar</td>
+          <td><strong>08:00 – 10:00</strong> ve <strong>12:30 – 13:30</strong></td>
+          <td>Pazartesi, Salı, Çarşamba, Perşembe</td>
+          <td>İş günü başlangıcında telefon scroll alışkanlığı ve öğle arası kısa IG/FB seansleri. Proje kararları genellikle hafta içi mesai saatlerinde alınıyor. Cuma öğleden sonrası ve hafta sonu B2B için %40 daha düşük CTR.</td>
+          <td>4 gün / hafta (Pzt–Per)</td>
+          <td>Carousel, Tek Görsel (Feed)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b2b">B2B</span> Müteahhitler ve şantiye şefleri</td>
+          <td><strong>06:30 – 08:00</strong> ve <strong>19:00 – 21:00</strong></td>
+          <td>Pazartesi, Salı, Perşembe</td>
+          <td>Şantiyeye gitmeden önce sabah erken telefon kullanımı ve akşam eve döndükten sonraki rahatlamış Browse anı. Bu kitle öğle arası ve akşam geç saatte %55 daha aktif.</td>
+          <td>3 gün / hafta</td>
+          <td>Video (kısa, sessiz izlenebilir), Story</td>
+        </tr>
+        <tr>
+          <td><span class="badge both">Retargeting (B2C + B2B)</span></td>
+          <td><strong>19:00 – 22:00</strong> (her gün)</td>
+          <td>Pazartesi – Cuma (yoğun), hafta sonu (hafif)</td>
+          <td>Sıcak kitle için zaman duyarsızlığı daha az önemli; ancak dönüşüm penceresi gece saatlerinde daha geniş. Retargeting algoritması zaten yüksek niyet sinyaline sahip kullanıcıları hedefliyor, prime-time ek tetikleyici olarak çalışıyor.</td>
+          <td>7 gün / hafta (kesintisiz)</td>
+          <td>Tek Görsel, Kısa Video (6–9 sn)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b2c">B2C</span> MOFU — Ilık kitle, eğitim içerikleri</td>
+          <td><strong>21:00 – 23:30</strong></td>
+          <td>Çarşamba, Perşembe, Cuma</td>
+          <td>Hafta ortasından itibaren hafta sonu planlaması başlıyor. Bu saatte daha uzun süreli içerik tüketimi ve video izlenme oranları hafta başına göre %30 daha yüksek.</td>
+          <td>3 gün / hafta</td>
+          <td>Uzun Video (30–60 sn), Carousel</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-section" id="t2">
+    <div class="section-title">Kreatif Üretim Takip & KPI Matrisi <button class="copy-btn" onclick="copyTable(2)">Kopyala</button></div>
+    <table id="tbl2">
+      <thead>
+        <tr>
+          <th>İçerik Türü</th>
+          <th>Hedef CTR</th>
+          <th>Hedef Hook Rate (İlk 3 sn)</th>
+          <th>Hedef CPL / CPA</th>
+          <th>Kreatif Ömrü (Yenileme)</th>
+          <th>Yorulma Sinyali</th>
+          <th>Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reels/Video — TOF Sinematik (15–30 sn)</td>
+          <td><span class="badge green">≥ %2.5</span></td>
+          <td><span class="badge green">≥ %40</span></td>
+          <td>CPL ≤ 80 TL</td>
+          <td>10–14 gün</td>
+          <td>Frequency ≥ 2.5 veya Hook Rate &lt; %30</td>
+          <td id="s1"><span class="badge amber">Aktif İzle</span></td>
+        </tr>
+        <tr>
+          <td>Carousel — Öncesi/Sonrası (4 kart)</td>
+          <td><span class="badge green">≥ %3.0</span></td>
+          <td><span class="badge green">≥ %35</span></td>
+          <td>CPL ≤ 70 TL</td>
+          <td>14–21 gün</td>
+          <td>Swipe Rate &lt; %20 veya CTR &lt; %1.5</td>
+          <td><span class="badge green">Güçlü Format</span></td>
+        </tr>
+        <tr>
+          <td>Tek Görsel — Lüks Render (Feed)</td>
+          <td><span class="badge amber">≥ %1.8</span></td>
+          <td>N/A (statik)</td>
+          <td>CPL ≤ 90 TL</td>
+          <td>7–10 gün</td>
+          <td>Frequency ≥ 3.0 veya CTR &lt; %1.0</td>
+          <td><span class="badge amber">Aktif İzle</span></td>
+        </tr>
+        <tr>
+          <td>Story — FOMO / Aciliyet (Dikey 9:16)</td>
+          <td><span class="badge green">≥ %2.0</span></td>
+          <td><span class="badge green">≥ %45</span></td>
+          <td>CPL ≤ 65 TL</td>
+          <td>5–7 gün</td>
+          <td>Swipe-Up Rate &lt; %1.5 veya Impression Düşüşü %30+</td>
+          <td><span class="badge amber">Sık Yenile</span></td>
+        </tr>
+        <tr>
+          <td>Carousel — Teknik Detay B2B (3 kart)</td>
+          <td><span class="badge amber">≥ %1.5</span></td>
+          <td><span class="badge amber">≥ %30</span></td>
+          <td>CPL ≤ 120 TL</td>
+          <td>21–30 gün</td>
+          <td>CTR &lt; %0.8 veya Frequency ≥ 4.0</td>
+          <td><span class="badge green">Uzun Ömürlü</span></td>
+        </tr>
+        <tr>
+          <td>Video — Kısa Loop Retargeting (6–9 sn)</td>
+          <td><span class="badge green">≥ %3.5</span></td>
+          <td><span class="badge green">≥ %60</span></td>
+          <td>CPA ≤ 400 TL</td>
+          <td>7–10 gün</td>
+          <td>Frequency ≥ 4.0 veya CTR &lt; %2.0</td>
+          <td><span class="badge green">Yüksek Performans</span></td>
+        </tr>
+        <tr>
+          <td>Tek Görsel — Referans Proje B2B (Feed)</td>
+          <td><span class="badge amber">≥ %1.2</span></td>
+          <td>N/A (statik)</td>
+          <td>CPL ≤ 150 TL</td>
+          <td>21–28 gün</td>
+          <td>CTR &lt; %0.6 veya Frequency ≥ 5.0</td>
+          <td><span class="badge green">Uzun Ömürlü</span></td>
+        </tr>
+        <tr>
+          <td>Video — Müşteri Referans / Testimonial (15 sn)</td>
+          <td><span class="badge green">≥ %2.8</span></td>
+          <td><span class="badge green">≥ %50</span></td>
+          <td>CPL ≤ 75 TL</td>
+          <td>14–21 gün</td>
+          <td>Hook Rate &lt; %35 veya Frequency ≥ 3.5</td>
+          <td><span class="badge green">Güçlü Format</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  function showTab(i) {
+    document.querySelectorAll('.tbl-section').forEach((s,j) => s.classList.toggle('visible', i===j));
+    document.querySelectorAll('.tab').forEach((t,j) => t.classList.toggle('active', i===j));
+  }
+  function copyTable(i) {
+    const tbl = document.getElementById('tbl'+i);
+    const rows = Array.from(tbl.querySelectorAll('tr'));
+    const text = rows.map(r => Array.from(r.querySelectorAll('th,td')).map(c => c.innerText.replace(/\n/g,' ').trim()).join('\t')).join('\n');
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelectorAll('.copy-btn')[i];
+      btn.textContent = 'Kopyalandı!';
+      setTimeout(() => btn.textContent = 'Kopyala', 2000);
+    });
+  }
+</script>
